@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAWDOGZ — Dossier Intro V2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111111;
+    --panel: #161616;
+    --border: #222222;
+    --blue-neon: #5bc8f5;
+    --blue-dark: #2d7ca8;
+    --purple: #7b5ea7;
+    --white: #f0f0f0;
+    --muted: #777;
+    --danger: #c0392b;
+    --green: #2ecc71;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 56px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-inner { display: flex; align-items: center; gap: 3rem; }
+  .nav-logo {
+    font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 700;
+    letter-spacing: 0.25em; color: var(--blue-neon); text-transform: uppercase;
+  }
+  .nav-sep { width: 1px; height: 20px; background: var(--border); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.2em; color: var(--muted); text-decoration: none;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-neon); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 56px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(91,200,245,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,200,245,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(91,200,245,0.09) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  }
+  .hero-logo {
+    width: min(500px, 78vw); position: relative; z-index: 2;
+    filter: drop-shadow(0 0 50px rgba(91,200,245,0.35));
+    animation: logoPulse 4s ease-in-out infinite;
+  }
+  @keyframes logoPulse {
+    0%,100% { filter: drop-shadow(0 0 40px rgba(91,200,245,0.3)); }
+    50%      { filter: drop-shadow(0 0 80px rgba(91,200,245,0.55)); }
+  }
+  .hero-tagline {
+    position: relative; z-index: 2;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(0.6rem, 1.2vw, 0.9rem);
+    letter-spacing: 0.5em; color: var(--muted);
+    text-transform: uppercase; margin-top: 1.5rem;
+  }
+  .hero-tagline span { color: var(--blue-neon); }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint span {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase;
+  }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--blue-neon), transparent); }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.4em; color: var(--blue-neon); text-transform: uppercase;
+    margin-bottom: 0.75rem; display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 1px; background: var(--blue-neon); opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700;
+    text-transform: uppercase; line-height: 0.95;
+    letter-spacing: -0.01em; margin-bottom: 2.5rem;
+  }
+  .section-title .accent { color: var(--blue-neon); display: block; }
+
+  /* LORE */
+  .lore-intro {
+    font-size: 1.05rem; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; color: var(--blue-neon); letter-spacing: 0.05em;
+    line-height: 1.6; margin-bottom: 2.5rem;
+    border-left: 3px solid var(--blue-neon); padding-left: 1.25rem;
+  }
+  .lore-columns { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
+  .lore-text p { font-size: 0.82rem; line-height: 2; color: #999; margin-bottom: 1.5rem; }
+  .lore-text p strong { color: var(--white); font-weight: 700; }
+  .lore-text h3 {
+    font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700;
+    text-transform: uppercase; color: var(--blue-neon);
+    margin: 2.5rem 0 0.75rem; letter-spacing: 0.1em;
+  }
+  .lore-sidebar { display: flex; flex-direction: column; gap: 0; position: sticky; top: 80px; }
+  .lore-stat {
+    border-left: 2px solid var(--blue-neon);
+    padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border);
+  }
+  .lore-stat:first-child { border-top: 1px solid var(--border); }
+  .lore-stat-label {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.58rem;
+    letter-spacing: 0.35em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .lore-stat-value { font-family: 'Oswald', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--white); }
+  .timeline { position: relative; padding-left: 2rem; margin-top: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px;
+    background: linear-gradient(to bottom, var(--blue-neon), var(--purple), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 2rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.4rem; top: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--blue-neon); box-shadow: 0 0 12px var(--blue-neon);
+  }
+  .timeline-year { font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--blue-neon); letter-spacing: 0.2em; margin-bottom: 0.3rem; }
+  .timeline-event { font-family: 'Oswald', sans-serif; font-size: 0.95rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .timeline-desc { font-size: 0.72rem; color: #777; line-height: 1.7; }
+
+  /* MEMBERS */
+  .members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .member-card {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 2rem; position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .member-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue-neon), var(--purple));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .member-card:hover { border-color: var(--blue-dark); transform: translateY(-3px); }
+  .member-card:hover::before { transform: scaleX(1); }
+  .member-number { font-family: 'Oswald', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 0.75rem; transition: color 0.25s; }
+  .member-card:hover .member-number { color: rgba(91,200,245,0.15); }
+  .member-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 0.35em; color: var(--blue-neon); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .member-name { font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; margin-bottom: 0.2rem; }
+  .member-alias { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--blue-neon); margin-bottom: 1rem; }
+  .member-desc { font-size: 0.75rem; color: #777; line-height: 1.8; margin-bottom: 1.5rem; }
+  .btn-pdf {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; border: 1px solid var(--blue-neon);
+    color: var(--blue-neon); font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0.5rem 1rem; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-pdf:hover { background: var(--blue-neon); color: var(--black); }
+
+  /* OBJECTIFS */
+  .obj-phase-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; margin-top: 3rem; }
+  .obj-phase-header:first-child { margin-top: 0; }
+  .obj-phase-label { font-family: 'Oswald', sans-serif; font-size: 1.8rem; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+  .obj-phase-line { flex: 1; height: 1px; background: var(--border); }
+  .obj-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1rem; }
+  .obj-col { background: var(--panel); border: 1px solid var(--border); padding: 1.75rem; position: relative; overflow: hidden; }
+  .obj-col-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .obj-col-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .obj-col-dot.legal   { background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .obj-col-dot.illegal { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+  .obj-col-type { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; }
+  .obj-col-type.legal   { color: var(--green); }
+  .obj-col-type.illegal { color: var(--danger); }
+  .obj-col-bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .obj-col-bar.legal   { background: var(--green); }
+  .obj-col-bar.illegal { background: var(--danger); }
+  .obj-item { display: flex; gap: 0.75rem; margin-bottom: 1.1rem; font-size: 0.78rem; line-height: 1.6; color: #999; }
+  .obj-item::before { content: '—'; color: var(--border); flex-shrink: 0; }
+  .obj-item strong { color: var(--white); display: block; font-size: 0.75rem; margin-bottom: 0.2rem; }
+
+  /* MENTALITE */
+  .mentality-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .mentality-block { background: var(--panel); padding: 2rem; }
+  .mentality-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .mentality-title { font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.75rem; color: var(--blue-neon); }
+  .mentality-text { font-size: 0.78rem; color: #888; line-height: 1.9; }
+
+  /* CONNEXIONS */
+  .connections-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .conn-card { flex: 1; min-width: 200px; background: var(--panel); border: 1px solid var(--border); padding: 1.5rem; }
+  .conn-type { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .conn-name { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .conn-desc { font-size: 0.75rem; color: #777; line-height: 1.7; }
+  .conn-status { display: inline-block; margin-top: 0.75rem; font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.2em; padding: 0.2rem 0.6rem; text-transform: uppercase; }
+  .status-rival  { background: rgba(192,57,43,0.15); border: 1px solid #c0392b; color: #c0392b; }
+  .status-threat { background: rgba(123,94,167,0.2);  border: 1px solid var(--purple); color: var(--purple); }
+
+  .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem; display: flex; align-items: center; justify-content: center; gap: 2rem; max-width: 1100px; margin: 0 auto; opacity: 0.5; }
+  footer span { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 2000; backdrop-filter: blur(8px); justify-content: center; align-items: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--off-black); border: 1px solid var(--border); width: min(960px, 96vw); height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .modal-title { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
+  .modal-close:hover { color: var(--white); }
+  .modal-loading { display: flex; align-items: center; justify-content: center; height: 100%; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; }
+  .modal-pdf { flex: 1; width: 100%; border: none; display: none; }
+
+  @media (max-width: 768px) {
+    .lore-columns { grid-template-columns: 1fr; }
+    .members-grid { grid-template-columns: 1fr; }
+    .obj-split { grid-template-columns: 1fr; }
+    .mentality-grid { grid-template-columns: 1fr; }
+    .nav-inner { gap: 1.5rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 4rem 1rem; }
+    .lore-sidebar { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">RawDogz</div>
+    <div class="nav-sep"></div>
+    <ul class="nav-links">
+      <li><a href="#lore">Lore</a></li>
+      <li><a href="#membres">Membres</a></li>
+      <li><a href="#objectifs">Objectifs</a></li>
+      <li><a href="#mentalite">Mentalité</a></li>
+      <li><a href="#connexions">Relations</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <img class="hero-logo" src="logo.png" alt="RAWDOGZ Logo">
+  <p class="hero-tagline">Los Santos &nbsp;·&nbsp; <span>Bikelife</span> &nbsp;·&nbsp; Intro V2</p>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LORE -->
+<section id="lore">
+  <div class="section-eyebrow">01 — Lore</div>
+  <h2 class="section-title">L'Histoire des<br><span class="accent">RawDogz</span></h2>
+
+  <p class="lore-intro">
+    Quatre gars. Quatre origines différentes. Une seule religion : la bécane.<br>
+    RAWDOGZ n'est pas un gang, pas un club, pas une organisation. C'est une famille — née dans la poussière des terrains vagues de Los Santos, sur des dirtbikes et une passion commune.
+  </p>
+
+  <div class="lore-columns">
+    <div class="lore-text">
+      <h3>Les origines</h3>
+      <p>Tout commence au collège, dans les rues de <strong>Los Santos</strong>. Quatre gamins qui se croisent, qui traînent, qui partagent sans le savoir le même besoin : trouver quelque chose qui leur appartient vraiment. Chacun vient d'un endroit différent — géographiquement, culturellement, familialement. Mais quand ils se retrouvent sur une bécane, tout ça disparaît. Il ne reste que le ride.</p>
+      <p>La première fois qu'ils roulent ensemble, personne ne planifie rien. C'est une nuit de semaine, un terrain vague, des lampadaires cassés. Ce soir-là, quelque chose se soude entre eux que personne ne cherche à nommer. Ils n'ont pas encore de nom, pas encore de logo, pas encore d'identité collective. Juste cette envie partagée de pousser la roue un peu plus loin que ce que la raison recommande.</p>
+      <p><strong>RAWDOGZ</strong> naît de ces nuits-là. Pas comme un projet, pas comme une décision consciente. Comme une évidence. Brut, sans filtre, sans demander la permission à personne.</p>
+
+      <h3>La montée</h3>
+      <p>Le crew structure rapidement ce qu'il aime faire. Les rides s'organisent, les vidéos circulent sur les réseaux, les rassemblements grossissent. <strong>RAWDOGZ commence à exister au-delà du bitume</strong> — sur les écrans, dans les conversations de la scène bikelife de Los Santos. Leur réputation repose sur une chose simple : ils roulent vrai, ils ne se la racontent pas.</p>
+      <p>Pendant cette période, <strong>RAWDOGZ reste dans des zones légères</strong> — des rides sur des routes non autorisées, quelques joints partagés après un rassemblement. Rien de méchant. Rien qui ressemble encore à une vie criminelle. Juste quatre jeunes qui vivent vite.</p>
+      <p>C'est aussi à cette époque qu'ils croisent pour la première fois le crew <strong>Street4Race</strong> — un collectif de voitures qui partage certains des mêmes spots nocturnes. La relation oscille entre respect mutuel et petite rivalité bon enfant. Les deux crews se côtoient sans vraiment se mélanger — jusqu'à ce que tout change.</p>
+
+      <h3>Le Mexique — La nuit qui a tout changé</h3>
+      <p>Il y a deux ans, les quatre amis se rendent au <strong>Mexique</strong> pour l'un des plus grands rassemblements de bikelife au monde. Ils économisent pendant des semaines pour y aller. Pour eux, c'est le voyage de leur vie.</p>
+      <p>Sur place, la nuit dérape. Une course illégale s'organise. Une conductrice — <strong>Victoria</strong>, liée à un cartel — provoque un accident violent qui envoie un véhicule dans la foule. Une personne est tuée sur le coup. Victoria prend la fuite avec son cousin Vicienzo. Le chaos s'installe. Les autorités arrivent.</p>
+      <p>L'un des membres du crew se retrouve <strong>seul face aux enquêteurs</strong>, incapable de fuir à temps. Il devient le suspect désigné par défaut. Les autres membres tentent de le défendre — ils finissent tous embarqués. Quatre amis bloqués à l'étranger, sans aide.</p>
+      <p>C'est le père de l'un d'entre eux — <strong>bijoutier en façade, boss de la Yakuza en réalité</strong> — qui intervient. Avocats, argent, contacts. Les charges s'effondrent. Le crew rentre sur le sol américain avec une grosse amende et une dette envers un homme dont ils ne comprennent pas encore le vrai visage.</p>
+      <p><strong>Victoria et Vicienzo ne se manifesteront jamais.</strong> Le compte n'est pas soldé.</p>
+
+      <h3>La bavure</h3>
+      <p>De retour à Los Santos, lors d'un important rassemblement bikelife, une <strong>intervention policière dégénère</strong>. Plusieurs motos du crew sont confisquées. Dans la confusion, <strong>un ami proche est isolé par un agent</strong> et violemment passé à tabac. Un membre de Street4Race, présent ce soir-là, a discrètement filmé la scène. La vidéo n'a jamais été rendue publique — bombe dormante, monnaie d'échange potentielle.</p>
+
+      <h3>Aujourd'hui — Reconstruction</h3>
+      <p>RAWDOGZ n'a plus de motos. Ce que le crew ignore encore, c'est qu'elles ont été <strong>brûlées par un MC de bikers</strong>. Quand cette vérité remontera, elle risque d'allumer une mèche.</p>
+      <p>La <strong>dette envers la Yakuza</strong> commence à peser. Les remboursements ne se font pas en liquide — ils se font en services. RAWDOGZ entre dans l'orbite d'une organisation qui opère bien au-delà des rides nocturnes. La bascule se profile. Chaque décision prise sous pression s'accumule. Et un jour, sans moment précis, RAWDOGZ ne sera plus seulement quatre potes qui aiment la bécane.</p>
+    </div>
+
+    <div class="lore-sidebar">
+      <div class="lore-stat"><div class="lore-stat-label">Fondé à</div><div class="lore-stat-value">Los Santos, San Andreas</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Activité principale</div><div class="lore-stat-value">Bikelife — Motocross</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Membres</div><div class="lore-stat-value">4 fondateurs</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Statut actuel</div><div class="lore-stat-value">En reconstruction</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Motos</div><div class="lore-stat-value">Perdues — brûlées par un MC</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Menace principale</div><div class="lore-stat-value">Dette Yakuza</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Bombe dormante</div><div class="lore-stat-value">Vidéo bavure policière</div></div>
+      <div class="lore-stat"><div class="lore-stat-label">Compte non soldé</div><div class="lore-stat-value">Victoria — cartel</div></div>
+
+      <div style="margin-top: 2rem;">
+        <div class="section-eyebrow" style="font-size:0.55rem; margin-bottom:1rem;">Chronologie</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">ORIGINES</div>
+            <div class="timeline-event">Premiers rides</div>
+            <div class="timeline-desc">Terrains vagues de Los Santos. Quatre gamins, des dirtbikes, des nuits qui n'en finissent pas.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">MONTÉE</div>
+            <div class="timeline-event">La scène bikelife</div>
+            <div class="timeline-desc">RAWDOGZ s'impose. Rassemblements, vidéos, réputation. Premières frictions avec Street4Race.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">J — 2 ANS</div>
+            <div class="timeline-event">Le Mexique</div>
+            <div class="timeline-desc">L'accident de Victoria. Un membre inculpé. La Yakuza intervient. La dette est née.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">PASSÉ RÉCENT</div>
+            <div class="timeline-event">La Bavure</div>
+            <div class="timeline-desc">Intervention policière, tabassage filmé en secret. Motos saisies puis brûlées.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">MAINTENANT</div>
+            <div class="timeline-event">Reconstruction</div>
+            <div class="timeline-desc">Plus de motos. Une dette qui pèse. Une bascule qui se profile à l'horizon.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MEMBRES -->
+<section id="membres">
+  <div class="section-eyebrow">02 — Roster</div>
+  <h2 class="section-title">Les<br><span class="accent">Membres</span></h2>
+  <div class="members-grid">
+    <div class="member-card">
+      <div class="member-number">01</div>
+      <div class="member-tag">Fondateur</div>
+      <div class="member-name">Ren Okabe</div>
+      <div class="member-alias">// "KURO"</div>
+      <div class="member-desc">Né et élevé à Los Santos. Origine japonaise. Impulsif, charismatique, loyal. Il a filmé les premiers rides, construit la visibilité du crew sur les réseaux et organisé les rassemblements. C'est lui qui s'est retrouvé face aux enquêteurs mexicains. Son père, dont personne dans le crew ne connaît la véritable activité, a tout géré pour les faire rentrer.</div>
+      <a class="btn-pdf" onclick="openPDF('pdfs/ren.pdf', 'REN — KURO — OKABE')">⬡ Voir le dossier complet</a>
+    </div>
+    <div class="member-card">
+      <div class="member-number">02</div>
+      <div class="member-tag">Membre</div>
+      <div class="member-name">Matias Kowalski</div>
+      <div class="member-alias">// "CUADRO"</div>
+      <div class="member-desc">Né à Los Santos d'origines mexicaine et polonaise. Enfant de la rue, sans foyer fixe, sans filet — il a appris à lire les gens avant d'apprendre à leur faire confiance. C'est le crew qui l'a initié à la moto. Tatoué des mains jusqu'aux bras, reconnaissable au premier regard. La force tranquille de RAWDOGZ — celui qui retient le bras quand il le faut.</div>
+      <a class="btn-pdf" onclick="openPDF('pdfs/matias.pdf', 'MATIAS — CUADRO — KOWALSKI')">⬡ Voir le dossier complet</a>
+    </div>
+    <div class="member-card">
+      <div class="member-number">03</div>
+      <div class="member-tag">Membre</div>
+      <div class="member-name">Zaion Mendoza</div>
+      <div class="member-alias">// "—"</div>
+      <div class="member-desc">Né à Los Santos. A grandi en grande partie seul, avec une dirtbike offerte trop tôt comme seule compagnie régulière. Cette autonomie forcée a façonné quelqu'un de calme, réfléchi, qui évalue avant d'agir. Sociable en surface, imperméable en profondeur. La force tranquille du crew — celui qui a toujours la main au-dessus du frein.</div>
+      <a class="btn-pdf" onclick="openPDF('pdfs/zaion.pdf', 'ZAION MENDOZA')">⬡ Voir le dossier complet</a>
+    </div>
+    <div class="member-card">
+      <div class="member-number">04</div>
+      <div class="member-tag">Membre</div>
+      <div class="member-name">Isaias Melo</div>
+      <div class="member-alias">// "MANO"</div>
+      <div class="member-desc">Né à Los Santos. Initié aux motos par son père. Un mauvais choix sur la mauvaise personne a déclenché une cascade de représailles qui a failli tout détruire autour de lui. Débrouillard, sociable, mais parfois inconscient des conséquences.</div>
+      <a class="btn-pdf" onclick="openPDF('pdfs/melo.pdf', 'ISAIAS MELO — MANO')">⬡ Voir le dossier complet</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OBJECTIFS -->
+<section id="objectifs">
+  <div class="section-eyebrow">03 — Objectives</div>
+  <h2 class="section-title">La<br><span class="accent">Trajectoire</span></h2>
+
+  <div class="obj-phase-header">
+    <div class="obj-phase-label" style="color: var(--blue-neon);">Court Terme</div>
+    <div class="obj-phase-line"></div>
+  </div>
+  <div class="obj-split">
+    <div class="obj-col">
+      <div class="obj-col-bar legal"></div>
+      <div class="obj-col-header"><div class="obj-col-dot legal"></div><div class="obj-col-type legal">Objectifs Légaux</div></div>
+      <div class="obj-item"><div><strong>Retrouver des motos</strong>Racheter des dirtbikes pour relancer les activités du crew.</div></div>
+      <div class="obj-item"><div><strong>Trouver un QG</strong>Louer un garage ou local — atelier et lieu de rassemblement.</div></div>
+      <div class="obj-item"><div><strong>Sources de revenus propres</strong>Trouver des boulots ou services légaux pour remettre tout le monde sur pied.</div></div>
+      <div class="obj-item"><div><strong>Reprendre les réseaux</strong>Relancer la présence en ligne, reconstruire la visibilité perdue.</div></div>
+    </div>
+    <div class="obj-col">
+      <div class="obj-col-bar illegal"></div>
+      <div class="obj-col-header"><div class="obj-col-dot illegal"></div><div class="obj-col-type illegal">Objectifs Illégaux</div></div>
+      <div class="obj-item"><div><strong>Rides non autorisés</strong>Reprendre les runs sur des zones fermées — rien de nouveau, mais toujours hors-la-loi.</div></div>
+      <div class="obj-item"><div><strong>Faire profil bas</strong>Gérer discrètement les retombées de la bavure et de l'affaire mexicaine.</div></div>
+      <div class="obj-item"><div><strong>Premier service rendu</strong>La dette Yakuza commence à se manifester. Un premier service mineur pourrait être demandé.</div></div>
+    </div>
+  </div>
+
+  <div class="obj-phase-header">
+    <div class="obj-phase-label" style="color: var(--purple);">Moyen Terme</div>
+    <div class="obj-phase-line"></div>
+  </div>
+  <div class="obj-split">
+    <div class="obj-col">
+      <div class="obj-col-bar legal"></div>
+      <div class="obj-col-header"><div class="obj-col-dot legal"></div><div class="obj-col-type legal">Objectifs Légaux</div></div>
+      <div class="obj-item"><div><strong>Organiser des events légaux</strong>Monter de vrais rassemblements avec autorisations, faire de RAWDOGZ une référence officielle.</div></div>
+      <div class="obj-item"><div><strong>Tisser un réseau</strong>Nouer des relations avec d'autres groupes et acteurs influents de San Andreas.</div></div>
+      <div class="obj-item"><div><strong>Stabiliser les membres</strong>Que chacun ait un toit, une moto et un minimum de stabilité.</div></div>
+      <div class="obj-item"><div><strong>Développer une identité visuelle</strong>Merch, contenu, présence — transformer RAWDOGZ en marque reconnue.</div></div>
+    </div>
+    <div class="obj-col">
+      <div class="obj-col-bar illegal"></div>
+      <div class="obj-col-header"><div class="obj-col-dot illegal"></div><div class="obj-col-type illegal">Objectifs Illégaux</div></div>
+      <div class="obj-item"><div><strong>Courses illégales organisées</strong>Monter des courses clandestines avec entrées payantes — première vraie source de revenus illégaux.</div></div>
+      <div class="obj-item"><div><strong>Services Yakuza</strong>Les demandes de Masanori Okabe deviennent plus régulières et plus compromettantes.</div></div>
+      <div class="obj-item"><div><strong>Clarifier la situation Victoria</strong>Retrouver Victoria et Vicienzo pour solder le compte du Mexique.</div></div>
+      <div class="obj-item"><div><strong>Gérer le MC adverse</strong>Identifier le MC qui a brûlé les bécanes et décider quoi en faire.</div></div>
+    </div>
+  </div>
+
+  <div class="obj-phase-header">
+    <div class="obj-phase-label" style="color: var(--danger);">Long Terme</div>
+    <div class="obj-phase-line"></div>
+  </div>
+  <div class="obj-split">
+    <div class="obj-col">
+      <div class="obj-col-bar legal"></div>
+      <div class="obj-col-header"><div class="obj-col-dot legal"></div><div class="obj-col-type legal">Objectifs Légaux</div></div>
+      <div class="obj-item"><div><strong>RAWDOGZ, une légende</strong>Être reconnu comme l'un des plus grands crews de bikelife que San Andreas ait connus.</div></div>
+      <div class="obj-item"><div><strong>Business autour des motos</strong>Ouvrir un garage, une boutique — transformer la passion en vrai business pérenne.</div></div>
+      <div class="obj-item"><div><strong>Une vraie famille</strong>Traverser les années sans perdre ce qui les a unis au départ.</div></div>
+    </div>
+    <div class="obj-col">
+      <div class="obj-col-bar illegal"></div>
+      <div class="obj-col-header"><div class="obj-col-dot illegal"></div><div class="obj-col-type illegal">Objectifs Illégaux</div></div>
+      <div class="obj-item"><div><strong>Activités diversifiées</strong>Légal et illégal entrelacés de manière assumée. La bascule a eu lieu progressivement.</div></div>
+      <div class="obj-item"><div><strong>S'affranchir de la Yakuza</strong>Solder définitivement la dette envers Masanori Okabe — d'une façon ou d'une autre.</div></div>
+      <div class="obj-item"><div><strong>Influence sur la ville</strong>Des connexions dans suffisamment d'organisations pour que RAWDOGZ soit intouchable.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MENTALITE -->
+<section id="mentalite">
+  <div class="section-eyebrow">04 — Mindset</div>
+  <h2 class="section-title">Vision &<br><span class="accent">Mentalité</span></h2>
+  <div class="mentality-grid">
+    <div class="mentality-block">
+      <div class="mentality-icon">🔥</div>
+      <div class="mentality-title">Live Fast</div>
+      <div class="mentality-text">RAWDOGZ n'a pas été fondé sur une idéologie ou un business plan. C'est né d'une envie simple : vivre vite, rouler plus loin, montrer ce qu'on est capable de faire. Cette énergie brute est l'ADN du crew. Sans le ride, RAWDOGZ n'est rien. Avec lui, il peut être tout.</div>
+    </div>
+    <div class="mentality-block">
+      <div class="mentality-icon">🐕</div>
+      <div class="mentality-title">La Famille d'Abord</div>
+      <div class="mentality-text">Quatre origines, quatre histoires, une seule fidélité. Dans RAWDOGZ, on ne se choisit pas selon son casier ou ses connexions. On se choisit sur le terrain. La loyauté entre membres est non-négociable. On tombe ensemble, on se relève ensemble.</div>
+    </div>
+    <div class="mentality-block">
+      <div class="mentality-icon">⚖️</div>
+      <div class="mentality-title">Du Légal à la Zone Grise</div>
+      <div class="mentality-text">Au départ, c'est des rides et de la beuh. Rien de méchant. Mais la pression monte — la dette, les motos perdues, les besoins du crew. Les règles deviennent des suggestions. Personne ne décide de basculer : ça arrive par accumulation de petites décisions prises sous contrainte.</div>
+    </div>
+    <div class="mentality-block">
+      <div class="mentality-icon">📹</div>
+      <div class="mentality-title">Montrer au Monde</div>
+      <div class="mentality-text">Chaque ride est filmé. Chaque rassemblement est une scène. RAWDOGZ a toujours voulu exister au-delà du bitume. La visibilité est une arme à double tranchant : elle construit la réputation, mais attire aussi les regards qu'on préférerait éviter.</div>
+    </div>
+    <div class="mentality-block">
+      <div class="mentality-icon">🛠️</div>
+      <div class="mentality-title">Débrouillardise</div>
+      <div class="mentality-text">Aucun membre n'a grandi avec tout ce dont il avait besoin. Ils ont tous appris à faire avec ce qu'ils avaient. Cette capacité à improviser sous pression est l'une des forces les moins visibles du crew — et probablement la plus importante quand les choses se compliquent.</div>
+    </div>
+    <div class="mentality-block">
+      <div class="mentality-icon">🌐</div>
+      <div class="mentality-title">Pas de Frontières</div>
+      <div class="mentality-text">Quatre origines, quatre cultures, un seul crew. RAWDOGZ ressemble à Los Santos — pas par choix politique, mais parce que la passion n'a pas de passeport. Cette diversité ouvre des portes, des réseaux, des communautés que peu de crews peuvent atteindre.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONNEXIONS -->
+<section id="connexions">
+  <div class="section-eyebrow">05 — Relations</div>
+  <h2 class="section-title">Entourage &<br><span class="accent">Connexions</span></h2>
+  <div class="connections-row">
+    <div class="conn-card">
+      <div class="conn-type">Crew — Voitures</div>
+      <div class="conn-name">Street4Race</div>
+      <div class="conn-desc">Rivalité bon enfant avec RAWDOGZ sur les spots nocturnes de Los Santos. Présents lors de la bavure policière — ils détiennent la vidéo du tabassage. Une monnaie d'échange dormante qui pourrait un jour changer la donne.</div>
+      <div class="conn-status status-rival">Rivalité amicale</div>
+    </div>
+    <div class="conn-card">
+      <div class="conn-type">Organisation — Façade bijoutier</div>
+      <div class="conn-name">Yakuza Okabe</div>
+      <div class="conn-desc">Le père de Kuro. A sorti les quatre amis du pétrin mexicain avec avocats et argent. La dette est contractée. Dans ce monde-là, on ne rembourse pas en liquide — on rembourse en services. Personne dans le crew ne connaît la véritable nature de l'organisation.</div>
+      <div class="conn-status status-threat">Menace latente</div>
+    </div>
+    <div class="conn-card">
+      <div class="conn-type">Individu — Fugitifs / Cartel</div>
+      <div class="conn-name">Victoria & Vicienzo</div>
+      <div class="conn-desc">Liés à un cartel. Victoria a causé la mort d'une personne au Mexique et a laissé un membre du crew porter le chapeau. Tous deux ont disparu. Le compte n'est pas soldé.</div>
+      <div class="conn-status status-threat">Compte à régler</div>
+    </div>
+    <div class="conn-card">
+      <div class="conn-type">MC — Club de bikers</div>
+      <div class="conn-name">MC Inconnu</div>
+      <div class="conn-desc">Un motorcycle club qui a brûlé les bécanes de RAWDOGZ. Le crew n'est pas encore au courant. Quand la vérité sortira, les choses pourraient s'emballer très vite.</div>
+      <div class="conn-status status-rival">Ennemi ignoré</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>RAWDOGZ © Intro V2</span>
+  <span>·</span>
+  <span>Los Santos — San Andreas</span>
+</footer>
+
+<!-- PDF MODAL -->
+<div class="modal-overlay" id="pdfModal" onclick="closePDFonOverlay(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">Dossier</span>
+      <button class="modal-close" onclick="closePDF()">✕</button>
+    </div>
+    <div class="modal-loading" id="modalLoading">Chargement du dossier...</div>
+    <iframe class="modal-pdf" id="pdfFrame"></iframe>
+  </div>
+</div>
+
+<script>
+  function openPDF(path, title) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('pdfFrame').style.display = 'none';
+    document.getElementById('modalLoading').style.display = 'flex';
+    document.getElementById('pdfModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const frame = document.getElementById('pdfFrame');
+    frame.src = path;
+    frame.onload = () => {
+      document.getElementById('modalLoading').style.display = 'none';
+      frame.style.display = 'block';
+    };
+  }
+  function closePDF() {
+    document.getElementById('pdfModal').classList.remove('open');
+    document.getElementById('pdfFrame').style.display = 'none';
+    document.getElementById('pdfFrame').src = '';
+    document.getElementById('modalLoading').style.display = 'flex';
+    document.body.style.overflow = '';
+  }
+  function closePDFonOverlay(e) {
+    if (e.target === document.getElementById('pdfModal')) closePDF();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePDF(); });
+</script>
+
+</body>
+</html>
